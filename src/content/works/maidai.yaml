@@ -77,7 +77,7 @@ ja:
           - 操作は、梨乃が提案する段階と、実行する段階を分けています。実行の前に、何をするのかを平易な文で示して承認を求め、承認と結果を監査の記録に残します。
       - heading: 開発の進め方
         body:
-          - 開発は WSL の dev 環境で行い、普段使いの環境とは分けています。仕様と手順は YouTrack に集めています。
+          - 開発は WSL の dev 環境で行い、普段使いの環境とは分けています。仕様と手順は、リポジトリの文書と GitHub Issues にまとめています。
           - 実装やレビューは AI エージェントに役割を分けて任せ、要件の判断と受け入れは自分で行います。ローカル LLM の制約（コンテキストの長さや GPU への収まり）も見ながら、任せる範囲を絞っています。
 en:
   name: MaidAI
@@ -152,5 +152,5 @@ en:
           - Proposing an action and carrying it out are separate steps. Before anything runs, Rino explains in plain language what it is about to do and asks for approval; the approval and the result are written to an audit record.
       - heading: How it is developed
         body:
-          - Development happens in a dev environment on WSL, separate from the environment I use day to day. Specs and procedures are collected in YouTrack.
+          - Development happens in a dev environment on WSL, separate from the environment I use day to day. Specs and procedures are kept in the repository's documents and in GitHub Issues.
           - Implementation and review are split among AI agents by role, while I make the requirement decisions and accept the results. I keep the delegated scope narrow, keeping in mind the limits of a local LLM (context length and what fits on the GPU).

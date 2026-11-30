@@ -19,11 +19,10 @@ Thumbs.db
 .idea/
 .vscode/
 
-# エージェント関連（自作の youtrack-ticket-dev のみ追跡する）
+# エージェント関連（追跡しない）
 .claude/settings.local.json
 .claude/agents/
-.claude/skills/*
-!.claude/skills/youtrack-ticket-dev/
+.claude/skills/
 .agents/
 .codex/
 .opencode/

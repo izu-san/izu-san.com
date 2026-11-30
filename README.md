@@ -9,7 +9,7 @@ Personal portfolio site of Izu-san: profile, interests (AI-driven development, l
 
 ## 技術構成 / Stack
 
-仕様書（YouTrack `ZJS-A-1`）に基づく予定の構成です。導入済みのものは順次追記します。
+AWS の構成と公開の手順は [`docs/infra.md`](docs/infra.md) にあります。
 
 | 用途 | 技術 |
 | --- | --- |
