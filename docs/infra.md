@@ -1,6 +1,6 @@
 # インフラ（AWS CDK）
 
-us-east-1 の 1 スタック `IzuSanSite` で、本番とプレビューの配信基盤を定義する（仕様書 `ZJS-A-1` §8）。
+us-east-1 の 1 スタック `IzuSanSite` で、本番とプレビューの配信基盤を定義する（旧仕様書 `ZJS-A-1` の §8 に当たる）。
 
 ## 構成
 
@@ -112,7 +112,7 @@ aws cloudfront update-distribution ...           # AccessDenied（無効化以�
 aws route53 change-resource-record-sets ...      # AccessDenied
 ```
 
-結果は、チケットのコメントに記録する。
+結果は、Issue のコメントに記録する。
 
 ## 料金プランの注意
 

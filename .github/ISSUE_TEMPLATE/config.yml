@@ -1,4 +1,4 @@
-# 作業管理は YouTrack で行う。この Issue は、外部からの不具合報告・要望の受け皿。
+# このテンプレートは、外部からの不具合報告・要望の受け皿。作業用の Issue は、テンプレートを使わずに作ってよい。
 blank_issues_enabled: false
 contact_links:
   - name: 脆弱性の報告 / Report a vulnerability
