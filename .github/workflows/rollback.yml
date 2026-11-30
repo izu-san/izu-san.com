@@ -60,7 +60,7 @@ jobs:
           for name in SITE_BUCKET DISTRIBUTION_ID CHECK_HOST RELEASES_BUCKET; do
             [ -n "${!name}" ] || { echo "::error::Actions の変数 ${name}（${SITE_ENV}）が未設定"; exit 1; }
           done
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/izu-san-publish-${{ env.SITE_ENV }}
           aws-region: us-east-1
