@@ -46,7 +46,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: プレビュー認証のハッシュが設定されていること
         run: test -n "$PREVIEW_AUTH_SHA256"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/izu-san-infra-diff
           aws-region: us-east-1
@@ -92,7 +92,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: プレビュー認証のハッシュが設定されていること
         run: test -n "$PREVIEW_AUTH_SHA256"
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/izu-san-infra-deploy
           aws-region: us-east-1
