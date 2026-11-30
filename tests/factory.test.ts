@@ -40,7 +40,7 @@ test('工場パズル: ステージの定義が正しい', () => {
   const works = [
     { id: 'izu-san-com', tech: ['Astro', 'TypeScript'] },
     { id: 'e2e-estimation-lab', tech: ['Python', 'Claude Code', 'Playwright'] },
-    { id: 'home-server', tech: ['Docker Compose', 'GitLab', 'YouTrack', 'Linux'] },
+    { id: 'maidai', tech: ['Python', 'Electron', 'ローカル LLM'] },
   ];
   assert.deepEqual(validateStages(STAGES, works), []);
 });
@@ -128,7 +128,7 @@ test('工場パズル: ステージ 3 は組み立て機 2 台で 3 つの素材
   const { tracks, result } = simulate(stage3, belts(stage3, solution3));
   assert.equal(result, 'goal');
   const delivered = tracks.find((t) => t.end === 'goal')!;
-  assert.deepEqual(delivered.materials, ['Docker Compose', 'GitLab', 'YouTrack']);
+  assert.deepEqual(delivered.materials, ['Electron', 'Python', 'ローカル LLM']);
 });
 
 test('工場パズル: ステージ 3 は 1 本欠けると届かない', () => {

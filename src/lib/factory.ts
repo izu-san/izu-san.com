@@ -26,8 +26,8 @@ export const STAGES: readonly Stage[] = [
   {
     id: 'stage-3',
     layout: ['1.....#', '2..M..#', '.#.#M.G', '.#.#.#.', '3......'],
-    sources: ['Docker Compose', 'GitLab', 'YouTrack'],
-    order: { workId: 'home-server', needs: ['Docker Compose', 'GitLab', 'YouTrack'] },
+    sources: ['Python', 'Electron', 'ローカル LLM'],
+    order: { workId: 'maidai', needs: ['Python', 'Electron', 'ローカル LLM'] },
   },
 ];
 
