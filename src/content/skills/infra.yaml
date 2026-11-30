@@ -11,7 +11,3 @@ items:
     usage:
       ja: このサイトの検証と公開。
       en: Verifies and publishes this site.
-  - name: Docker
-    usage:
-      ja: 自宅のサーバーで、GitLab や YouTrack を Compose で稼働。
-      en: Runs GitLab and YouTrack with Compose on my home server.

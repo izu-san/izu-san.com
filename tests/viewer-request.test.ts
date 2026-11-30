@@ -95,12 +95,12 @@ for (const [name, run] of [['本番', (r: Req) => production(r)], ['プレビュ
 
   test(`${name}: 作品の個別ページを index.html へ書き換え、/ なしと index.html 付きは 301 で転送する`, () => {
     assert.equal(run(get('/works/maidai/')).uri, '/works/maidai/index.html');
-    assert.equal(run(get('/en/works/home-server/')).uri, '/en/works/home-server/index.html');
+    assert.equal(run(get('/en/works/hibiki/')).uri, '/en/works/hibiki/index.html');
     for (const [from, to] of [
       ['/works/maidai', '/works/maidai/'],
       ['/works/maidai/index.html', '/works/maidai/'],
-      ['/en/works/home-server', '/en/works/home-server/'],
-      ['/en/works/home-server/index.html', '/en/works/home-server/'],
+      ['/en/works/hibiki', '/en/works/hibiki/'],
+      ['/en/works/hibiki/index.html', '/en/works/hibiki/'],
     ]) {
       const res = run(get(from));
       assert.equal(res.statusCode, 301, from);
