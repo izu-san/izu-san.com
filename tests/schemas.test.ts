@@ -171,6 +171,15 @@ test('作品: 節には本文・要点・構成図のいずれかが必要で、
   fails(workSchema, { ...noUrl, ja: { ...noUrl.ja, detail: one }, en: { ...noUrl.en, detail: one } }, 'ja.detail.sections.0.diagram.rows');
 });
 
+test('作品: 図版は画像・代替テキスト・キャプションが必須で、日英の有無が揃っていなければエラー', () => {
+  const { url: _url, ...noUrl } = work();
+  const withFigure = (alt: string) => ({ lead: 'x', sections: [{ heading: 'x', figure: { image: 'a.png', alt, caption: 'x' } }] });
+  const ok = { ...noUrl, ja: { ...noUrl.ja, detail: withFigure('図') }, en: { ...noUrl.en, detail: withFigure('Figure') } };
+  assert.equal(workSchema.safeParse(ok).success, true);
+  fails(workSchema, { ...ok, ja: { ...ok.ja, detail: withFigure(' ') } }, 'ja.detail.sections.0.figure.alt');
+  fails(workSchema, { ...ok, en: { ...ok.en, detail: { lead: 'x', sections: [{ heading: 'x', body: ['x'] }] } } }, 'en.detail');
+});
+
 test('作品: 画像がないのに出典があればエラー', () => {
   fails(workSchema, { ...work(), ja: { ...work().ja, imageCredit: { text: '出典' } } }, 'ja.imageCredit');
 });

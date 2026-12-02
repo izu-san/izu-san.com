@@ -95,6 +95,20 @@ const pagePaths = Object.fromEntries(languages.map((l) => [l, workPath(l, id)]))
               <figcaption>{section.diagram.caption}</figcaption>
             </figure>
           )}
+          {section.figure && (
+            <figure class="work-plate">
+              <a href={(section.figure.image as ImageMetadata).src} class="work-plate-link">
+                <Image
+                  src={section.figure.image as ImageMetadata}
+                  alt={section.figure.alt}
+                  widths={[720, 1440, 2160]}
+                  sizes="(min-width: 64rem) 60rem, 100vw"
+                  format="webp"
+                />
+              </a>
+              <figcaption>{section.figure.caption} <span class="work-plate-hint">{t.work.enlarge}</span></figcaption>
+            </figure>
+          )}
           {section.points && (
             <dl class="work-points">
               {section.points.map((point) => <><dt>{point.label}</dt><dd>{point.text}</dd></>)}

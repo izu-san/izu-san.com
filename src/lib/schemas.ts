@@ -44,40 +44,54 @@ export const profileSchema = z
   });
 
 // 作品: src/content/works/<作品ID>.yaml。日英を 1 ファイルに持たせ、作品 ID の食い違いを構造上起こさない。
-// 個別ページ（公開 URL のない作品だけが持つ。ZJS-20）。導入と、節（本文・要点・構成図）の並びで書く。
+// 個別ページ（公開 URL のない作品だけが持つ。ZJS-20）。導入と、節（本文・要点・構成図・図版）の並びで書く。
 const detailPoint = z.strictObject({ label: text, text });
 const diagramNode = z.strictObject({ name: text, note: text.optional() });
 const diagramRow = z.strictObject({ label: text, nodes: z.array(diagramNode).min(1) });
 const detailDiagram = z.strictObject({ caption: text, rows: z.array(diagramRow).min(2) });
-const detailSection = z
-  .strictObject({
-    heading: text,
-    body: z.array(text).min(1).optional(),
-    points: z.array(detailPoint).min(1).optional(),
-    diagram: detailDiagram.optional(),
-  })
-  .refine((section) => section.body || section.points || section.diagram, { error: '本文・要点・構成図のいずれかが必要です' });
-const workDetail = z.strictObject({ lead: text, sections: z.array(detailSection).min(1) });
 
-const workCopy = z.strictObject({
-  name: text,
-  summary: text,
-  imageAlt: text.optional(),
-  // 画像の出典（第三者の素材を使うとき）。リンクは任意。
-  imageCredit: z.strictObject({ text, link: z.strictObject({ label: text, url: z.httpUrl() }).optional() }).optional(),
-  detail: workDetail.optional(),
-});
+const createWorkCopy = (image: z.ZodType) => {
+  // 図版（構成図の画像など）。言語ごとに画像を持てる（#38）。
+  const detailFigure = z.strictObject({ image, alt: text, caption: text });
+  const detailSection = z
+    .strictObject({
+      heading: text,
+      body: z.array(text).min(1).optional(),
+      points: z.array(detailPoint).min(1).optional(),
+      diagram: detailDiagram.optional(),
+      figure: detailFigure.optional(),
+    })
+    .refine((section) => section.body || section.points || section.diagram || section.figure, {
+      error: '本文・要点・構成図・図版のいずれかが必要です',
+    });
+  const workDetail = z.strictObject({ lead: text, sections: z.array(detailSection).min(1) });
 
-type WorkDetail = z.infer<typeof workDetail>;
+  return z.strictObject({
+    name: text,
+    summary: text,
+    imageAlt: text.optional(),
+    // 画像の出典（第三者の素材を使うとき）。リンクは任意。
+    imageCredit: z.strictObject({ text, link: z.strictObject({ label: text, url: z.httpUrl() }).optional() }).optional(),
+    detail: workDetail.optional(),
+  });
+};
 
-/** 日英で節・要点・構成図の数が揃っているかを見るための形。内容の一致は、プレビュー確認で判断する。 */
+type WorkDetail = NonNullable<z.infer<ReturnType<typeof createWorkCopy>>['detail']>;
+
+/** 日英で節・要点・構成図・図版の数が揃っているかを見るための形。内容の一致は、プレビュー確認で判断する。 */
 const detailShape = (detail: WorkDetail) =>
   JSON.stringify(
-    detail.sections.map((s) => [s.body?.length ?? 0, s.points?.length ?? 0, s.diagram?.rows.map((r) => r.nodes.length) ?? null]),
+    detail.sections.map((s) => [
+      s.body?.length ?? 0,
+      s.points?.length ?? 0,
+      s.diagram?.rows.map((r) => r.nodes.length) ?? null,
+      Boolean(s.figure),
+    ]),
   );
 
-export const createWorkSchema = (image: z.ZodType) =>
-  z
+export const createWorkSchema = (image: z.ZodType) => {
+  const workCopy = createWorkCopy(image);
+  return z
     .strictObject({
       order,
       tech: z.array(text).min(1),
@@ -88,7 +102,7 @@ export const createWorkSchema = (image: z.ZodType) =>
     })
     .superRefine((work, ctx) => {
       if (work.ja.detail && work.en.detail && detailShape(work.ja.detail) !== detailShape(work.en.detail)) {
-        ctx.addIssue({ code: 'custom', path: ['en', 'detail'], message: '日英で節・本文・要点・構成図の数が揃っていません' });
+        ctx.addIssue({ code: 'custom', path: ['en', 'detail'], message: '日英で節・本文・要点・構成図・図版の数が揃っていません' });
       }
       for (const lang of ['ja', 'en'] as const) {
         if (work[lang].imageCredit && !work.image) {
@@ -106,6 +120,7 @@ export const createWorkSchema = (image: z.ZodType) =>
         }
       }
     });
+};
 
 // スキル: src/content/skills/<カテゴリID>.yaml
 export const skillSchema = z.strictObject({
