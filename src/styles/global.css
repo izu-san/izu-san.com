@@ -1403,3 +1403,32 @@ button.factory-cell:hover {
   font-size: 0.75rem;
   color: var(--muted);
 }
+
+/* 図版: 構成図などの画像。細かい文字は、画像を押して原寸で読む（#38） */
+.work-plate {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.work-plate-link {
+  display: block;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+.work-plate-link:focus-visible {
+  outline-offset: 2px;
+}
+
+.work-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-plate figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
