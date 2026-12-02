@@ -1,0 +1,96 @@
+order: 5
+tech:
+  - AWS CDK
+  - TypeScript
+  - Amazon Bedrock
+  - Discord
+ja:
+  name: AWSラボ
+  summary: AWS で遊びながら、家の暮らしを便利にする実験場です。Discord に住むメイドさんのエージェント、家の CO2・温湿度・鍵の記録と通知、自分専用の検索 AI、量子コンピュータの実験を、10 の CDK のスタックで動かしています。個人利用のため、公開リポジトリはありません。
+  detail:
+    lead: AWS で遊びながら、家の暮らしを便利にする実験場です。中心は、Discord に住むメイドさんのエージェントです。家の機器、家計簿、天気予報、メールなどとつなぎ、声をかけたり、頼まれた操作をしたりします。インフラはすべて AWS CDK（TypeScript）のコードで管理しています。
+    sections:
+      - heading: 構成図
+        body:
+          - 東京リージョンを中心に、3 つのリージョンに 10 のスタックを置いています。Discord・SwitchBot・GitHub・Google Workspace などの外のサービスと、家の PC につながっています。
+        figure:
+          image: ../../assets/works/aws-lab-overview.ja.png
+          alt: AWSラボの全体像の構成図。東京リージョンにメイドさん・中継・家・検索 AI・くらしの Web ページ・料金と通知・PC のワーカーのスタック、us-west-1 に量子、us-east-1 に証明書とモデルを置き、Discord・SwitchBot・GitHub・Google Workspace・気象庁・家の PC とつながっている。
+          caption: AWSラボの全体像（AWS のサービス名と役割だけを描いています）
+      - heading: できること
+        points:
+          - label: メイドさん
+            text: Discord で話しかけると、Bedrock AgentCore のエージェントが答えます。施錠や家電の操作、消耗品と家計簿の記録、リマインダー、Web 検索を、道具として呼び出します。確認が要る操作は、ボタンで承認してから実行します。
+          - label: 家
+            text: SwitchBot の CO2・温湿度・鍵の状態を記録し、換気や閉め忘れを Discord に知らせます。部屋の値は、ステータスページのグラフにも出します。
+          - label: 声かけと定期の投稿
+            text: スマホの位置に合わせた声かけ、気象庁の天気予報、毎週の部屋・家計簿・消耗品のまとめ（グラフつき）を投稿します。
+          - label: 写真・声・メール
+            text: レシートの写真から家計簿を記録し、ボイスメッセージは文字に起こして答えます。ボイスチャンネルでは、家の PC の GPU で合成した声で返事を読み上げます。サービスごとのメールアドレス宛てのメールから、配達予定や支払いを取り出し、アドレスの漏えいも知らせます。
+          - label: 検索 AI
+            text: 自分の文書と、家電・家具の説明書を Knowledge Bases に入れ、メイドさんから探せるようにしています。
+          - label: 量子
+            text: Amazon Braket で回路をシミュレーターと実機で測り、実機で取った量子乱数でメイドさんが今日のランチを決めます。
+      - heading: 技術スタック
+        points:
+          - label: インフラ
+            text: AWS CDK（TypeScript）で、10 のスタックを管理しています。スタックはテーマごとに分け、互いの参照は名前で行います。
+          - label: エージェント
+            text: Amazon Bedrock AgentCore（Runtime・Memory・Web 検索）で動かし、モデルには Gemma 4 31B を使っています。会話の記録と長期の記憶は AgentCore Memory に置きます。
+          - label: Discord との中継
+            text: discord.js の常駐プロセスを、EC2 の Spot インスタンス 1 台で動かしています。返事や通知の投稿は、Lambda から Discord の REST API で行います。
+          - label: サーバーレス
+            text: 処理は Lambda、記録は DynamoDB、定期の実行は EventBridge Scheduler、文字起こしは Amazon Transcribe です。
+          - label: 検索
+            text: Bedrock Knowledge Bases と S3 Vectors です。文書の同期は、GitHub Actions から OIDC で行います。
+          - label: 家の PC との分担
+            text: 重い処理（声の合成）は、SQS のキューで家の PC（WSL2）に回します。PC からは外への接続だけにしています。
+      - heading: 運用の工夫
+        body:
+          - 料金は AWS Budgets で見張り、アラームは CloudWatch の無料枠に収まるよう、失敗のログを 1 つのメトリクスにまとめて通知しています。秘密情報は SSM Parameter Store の SecureString に置き、コードには書きません。
+          - 作業は Issue で管理し、AI エージェントと進めています。構成図も draw.io のファイルとしてリポジトリに置き、構成を変えるたびに直しています。
+en:
+  name: AWS Lab
+  summary: A playground for experimenting with AWS while making daily life at home easier. It runs a maid agent that lives on Discord, logging and alerts for home CO2, temperature, humidity and the door lock, a personal search AI, and quantum computing experiments, across 10 CDK stacks. Built for personal use, so there is no public repository.
+  detail:
+    lead: A playground for experimenting with AWS while making daily life at home easier. At its center is a maid agent that lives on Discord. It is connected to home devices, a household budget, weather forecasts, email and more, and it calls out to me and carries out requested actions. All of the infrastructure is managed as AWS CDK (TypeScript) code.
+    sections:
+      - heading: Architecture diagram
+        body:
+          - 10 stacks are spread across 3 regions, centered on the Tokyo Region. They connect to external services such as Discord, SwitchBot, GitHub and Google Workspace, and to a PC at home.
+        figure:
+          image: ../../assets/works/aws-lab-overview.en.png
+          alt: Overview diagram of AWS Lab. The Tokyo Region holds the stacks for the maid agent, the relay, home, the search AI, the household web page, cost and alerts, and the PC worker; us-west-1 holds quantum; us-east-1 holds a certificate and the model. It connects to Discord, SwitchBot, GitHub, Google Workspace, the Japan Meteorological Agency and a PC at home.
+          caption: AWS Lab overview (only AWS service names and roles are shown)
+      - heading: What it can do
+        points:
+          - label: Maid agent
+            text: When I talk to it on Discord, an agent on Bedrock AgentCore replies. It calls tools to lock the door, operate appliances, log supplies and the household budget, set reminders and search the web. Actions that need confirmation run only after I approve them with a button.
+          - label: Home
+            text: It logs CO2, temperature, humidity and the lock state from SwitchBot, and alerts me on Discord about ventilation or an unlocked door. Room readings are also graphed on the status page.
+          - label: Check-ins and scheduled posts
+            text: It calls out based on my phone's location, posts the Japan Meteorological Agency forecast, and posts a weekly summary of the room, the budget and supplies (with a graph).
+          - label: Photos, voice and email
+            text: It logs receipts from photos into the budget, and transcribes voice messages before replying. In a voice channel, it reads replies aloud in a voice synthesized on the GPU of a PC at home. From email sent to per-service addresses, it extracts delivery dates and payments, and warns me when an address has leaked.
+          - label: Search AI
+            text: My own documents and the manuals for appliances and furniture are in Knowledge Bases, so the maid agent can search them.
+          - label: Quantum
+            text: Circuits are measured on a simulator and on real hardware with Amazon Braket, and the maid agent picks today's lunch with quantum random numbers taken from real hardware.
+      - heading: Tech stack
+        points:
+          - label: Infrastructure
+            text: 10 stacks are managed with AWS CDK (TypeScript). The stacks are split by theme and refer to each other by name.
+          - label: Agent
+            text: Runs on Amazon Bedrock AgentCore (Runtime, Memory and web search), with Gemma 4 31B as the model. Conversation history and long-term memory are kept in AgentCore Memory.
+          - label: Discord relay
+            text: A resident discord.js process runs on a single EC2 Spot instance. Replies and notices are posted from Lambda through the Discord REST API.
+          - label: Serverless
+            text: Processing is Lambda, records are DynamoDB, scheduled runs are EventBridge Scheduler, and transcription is Amazon Transcribe.
+          - label: Search
+            text: Bedrock Knowledge Bases and S3 Vectors. Documents are synced from GitHub Actions over OIDC.
+          - label: Sharing work with the home PC
+            text: Heavy work (voice synthesis) is handed to a PC at home (WSL2) through SQS queues. The PC only makes outbound connections.
+      - heading: Running it
+        body:
+          - Costs are watched with AWS Budgets. To stay within the CloudWatch free tier, failure logs are counted into a single metric and sent as one alarm. Secrets are kept as SecureString parameters in SSM Parameter Store, never in code.
+          - Work is tracked in issues and carried out with AI agents. The architecture diagrams are kept in the repository as draw.io files and updated whenever the setup changes.

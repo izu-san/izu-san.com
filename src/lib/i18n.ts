@@ -17,7 +17,7 @@ interface Ui {
   switchLabel: string;
   switchText: string;
   tech: string;
-  work: { more: string; back: string; navLabel: string };
+  work: { more: string; back: string; navLabel: string; enlarge: string };
   status: { title: string; updated: string; kinds: Record<'running' | 'idle' | 'next', string> };
   token: { label: string };
   newTab: string;
@@ -70,7 +70,7 @@ export const ui: Record<Lang, Ui> = {
     switchLabel: '言語',
     switchText: 'EN（English）',
     tech: '使用技術',
-    work: { more: '詳しく見る', back: '個人開発に戻る', navLabel: '作品' },
+    work: { more: '詳しく見る', back: '個人開発に戻る', navLabel: '作品', enlarge: '（画像を押すと原寸で開きます）' },
     status: { title: '稼働状況', updated: '最終更新', kinds: { running: '稼働中', idle: '待機中', next: '次' } },
     token: { label: '次トークン候補' },
     newTab: '（新しいタブで開きます）',
@@ -139,7 +139,7 @@ export const ui: Record<Lang, Ui> = {
     switchLabel: 'Language',
     switchText: 'JA（日本語）',
     tech: 'Tech',
-    work: { more: 'Read more', back: 'Back to projects', navLabel: 'Project' },
+    work: { more: 'Read more', back: 'Back to projects', navLabel: 'Project', enlarge: '(select the image to open it at full size)' },
     status: { title: 'Status', updated: 'Last updated', kinds: { running: 'NOW RUNNING', idle: 'IDLE', next: 'NEXT' } },
     token: { label: 'Next token' },
     newTab: '(opens in a new tab)',
