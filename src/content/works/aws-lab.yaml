@@ -6,16 +6,16 @@ tech:
   - Discord
 ja:
   name: AWSラボ
-  summary: AWS で遊びながら、家の暮らしを便利にする実験場です。Discord に住むメイドさんのエージェント、家の CO2・温湿度・鍵の記録と通知、自分専用の検索 AI、量子コンピュータの実験を、10 の CDK のスタックで動かしています。個人利用のため、公開リポジトリはありません。
+  summary: AWS で遊びながら、家の暮らしを便利にする実験場です。Discord に住むメイドさんのエージェント、家の CO2・温湿度・鍵の記録と通知、自分専用の検索 AI、量子コンピュータの実験を、17 の CDK のスタックで動かしています。個人利用のため、公開リポジトリはありません。
   detail:
     lead: AWS で遊びながら、家の暮らしを便利にする実験場です。中心は、Discord に住むメイドさんのエージェントです。家の機器、家計簿、天気予報、メールなどとつなぎ、声をかけたり、頼まれた操作をしたりします。インフラはすべて AWS CDK（TypeScript）のコードで管理しています。
     sections:
       - heading: 構成図
         body:
-          - 東京リージョンを中心に、3 つのリージョンに 10 のスタックを置いています。Discord・SwitchBot・GitHub・Google Workspace などの外のサービスと、家の PC につながっています。
+          - 東京リージョンを中心に、5 つのリージョンに 17 のスタックを置いています。Discord・SwitchBot・GitHub・Google Workspace などの外のサービスと、家の PC につながっています。
         figure:
           image: ../../assets/works/aws-lab-overview.ja.png
-          alt: AWSラボの全体像の構成図。東京リージョンにメイドさん・中継・家・検索 AI・くらしの Web ページ・料金と通知・PC のワーカーのスタック、us-west-1 に量子、us-east-1 に証明書とモデルを置き、Discord・SwitchBot・GitHub・Google Workspace・気象庁・家の PC とつながっている。
+          alt: AWSラボの全体像の構成図。東京リージョンにメイドさん・中継・家・検索 AI・くらしの Web ページ・料金と通知・PC のワーカー・AWS 監査・ステータスページのスタック、us-west-1 に量子、us-east-1 に証明書とモデルと AWS 監査の転送のルール（us-east-2・us-west-2 にも）を置き、Discord・SwitchBot・GitHub・Google Workspace・気象庁・家の PC とつながっている。
           caption: AWSラボの全体像（AWS のサービス名と役割だけを描いています）
       - heading: できること
         points:
@@ -34,7 +34,7 @@ ja:
       - heading: 技術スタック
         points:
           - label: インフラ
-            text: AWS CDK（TypeScript）で、10 のスタックを管理しています。スタックはテーマごとに分け、互いの参照は名前で行います。
+            text: AWS CDK（TypeScript）で、17 のスタックを管理しています。スタックはテーマごとに分け、互いの参照は名前で行います。
           - label: エージェント
             text: Amazon Bedrock AgentCore（Runtime・Memory・Web 検索）で動かし、モデルには Gemma 4 31B を使っています。会話の記録と長期の記憶は AgentCore Memory に置きます。
           - label: Discord との中継
@@ -51,16 +51,16 @@ ja:
           - 作業は Issue で管理し、AI エージェントと進めています。構成図も draw.io のファイルとしてリポジトリに置き、構成を変えるたびに直しています。
 en:
   name: AWS Lab
-  summary: A playground for experimenting with AWS while making daily life at home easier. It runs a maid agent that lives on Discord, logging and alerts for home CO2, temperature, humidity and the door lock, a personal search AI, and quantum computing experiments, across 10 CDK stacks. Built for personal use, so there is no public repository.
+  summary: A playground for experimenting with AWS while making daily life at home easier. It runs a maid agent that lives on Discord, logging and alerts for home CO2, temperature, humidity and the door lock, a personal search AI, and quantum computing experiments, across 17 CDK stacks. Built for personal use, so there is no public repository.
   detail:
     lead: A playground for experimenting with AWS while making daily life at home easier. At its center is a maid agent that lives on Discord. It is connected to home devices, a household budget, weather forecasts, email and more, and it calls out to me and carries out requested actions. All of the infrastructure is managed as AWS CDK (TypeScript) code.
     sections:
       - heading: Architecture diagram
         body:
-          - 10 stacks are spread across 3 regions, centered on the Tokyo Region. They connect to external services such as Discord, SwitchBot, GitHub and Google Workspace, and to a PC at home.
+          - 17 stacks are spread across 5 regions, centered on the Tokyo Region. They connect to external services such as Discord, SwitchBot, GitHub and Google Workspace, and to a PC at home.
         figure:
           image: ../../assets/works/aws-lab-overview.en.png
-          alt: Overview diagram of AWS Lab. The Tokyo Region holds the stacks for the maid agent, the relay, home, the search AI, the household web page, cost and alerts, and the PC worker; us-west-1 holds quantum; us-east-1 holds a certificate and the model. It connects to Discord, SwitchBot, GitHub, Google Workspace, the Japan Meteorological Agency and a PC at home.
+          alt: Overview diagram of AWS Lab. The Tokyo Region holds the stacks for the maid agent, the relay, home, the search AI, the household web page, cost and alerts, the PC worker, AWS audit, and the status page; us-west-1 holds quantum; us-east-1 holds certificates, the model, and the AWS audit forwarding rule (also in us-east-2 and us-west-2). It connects to Discord, SwitchBot, GitHub, Google Workspace, the Japan Meteorological Agency and a PC at home.
           caption: AWS Lab overview (only AWS service names and roles are shown)
       - heading: What it can do
         points:
@@ -79,7 +79,7 @@ en:
       - heading: Tech stack
         points:
           - label: Infrastructure
-            text: 10 stacks are managed with AWS CDK (TypeScript). The stacks are split by theme and refer to each other by name.
+            text: 17 stacks are managed with AWS CDK (TypeScript). The stacks are split by theme and refer to each other by name.
           - label: Agent
             text: Runs on Amazon Bedrock AgentCore (Runtime, Memory and web search), with Gemma 4 31B as the model. Conversation history and long-term memory are kept in AgentCore Memory.
           - label: Discord relay
