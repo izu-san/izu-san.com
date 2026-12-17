@@ -3,7 +3,7 @@ name: Izu-san
 headline: A developer who enjoys AI-driven development, local LLMs and factory-automation games.
 pageTitle: Izu-san | Test automation and personal projects
 description: Profile and personal projects of Izu-san, a test automation engineer working on AI-driven development, local LLMs and factory-automation games.
-avatarAlt: Avatar of Izu-san, a long-haired character with horns and a maid-style headdress
+avatarAlt: Illustration of Izu-san with short black hair, wearing a white hoodie
 interests:
   - AI-driven development
   - Local LLMs
